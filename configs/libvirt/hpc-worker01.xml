@@ -1,0 +1,59 @@
+<domain type='kvm'>
+  <name>hpc-worker01</name>
+
+  <!-- 3000 MiB caused a kernel panic while unpacking the image -->
+  <memory unit='MiB'>4096</memory>
+  <currentMemory unit='MiB'>4096</currentMemory>
+
+  <vcpu placement='static'>2</vcpu>
+
+  <os>
+    <type arch='x86_64' machine='q35'>hvm</type>
+  </os>
+
+  <features>
+    <acpi/>
+    <apic/>
+  </features>
+
+  <cpu mode='host-passthrough'/>
+
+  <clock offset='utc'/>
+
+  <on_poweroff>destroy</on_poweroff>
+  <on_reboot>restart</on_reboot>
+  <on_crash>restart</on_crash>
+
+  <devices>
+
+    <!-- Diskless worker: intentionally no disk -->
+
+    <!-- Provisioning network interface -->
+    <interface type='network'>
+      <!-- Must match hwaddr of node cn01 in Warewulf -->
+      <mac address='52:54:00:89:07:ea'/>
+      <source network='hpc-provisioning'/>
+      <model type='virtio'/>
+      <boot order='1'/>
+    </interface>
+
+    <!-- Serial console -->
+    <serial type='pty'>
+      <target type='isa-serial' port='0'/>
+    </serial>
+
+    <console type='pty'>
+      <target type='serial' port='0'/>
+    </console>
+
+    <!-- Display for observing PXE boot -->
+    <graphics type='vnc'
+              autoport='yes'
+              listen='127.0.0.1'/>
+
+    <video>
+      <model type='virtio' heads='1'/>
+    </video>
+
+  </devices>
+</domain>

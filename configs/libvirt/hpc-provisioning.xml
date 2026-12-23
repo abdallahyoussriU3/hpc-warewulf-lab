@@ -1,0 +1,7 @@
+<network>
+  <name>hpc-provisioning</name>
+
+  <bridge name='virbr-hpc'
+          stp='on'
+          delay='0'/>
+</network>

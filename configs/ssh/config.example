@@ -1,0 +1,6 @@
+# Add to ~/.ssh/config on the Ubuntu host. Never commit the private key itself.
+Host controller
+    HostName 192.168.122.67
+    User conroller01
+    IdentityFile ~/.ssh/id_ed25519
+    IdentitiesOnly yes

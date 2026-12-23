@@ -1,0 +1,9 @@
+# Never commit keys, disk images or raw backups
+id_*
+*.pem
+*.key
+*.qcow2
+*.iso
+*.img
+*.img.gz
+*.backup
